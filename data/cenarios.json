@@ -1,0 +1,11 @@
+[
+  { "id": "LH-01", "nome": "Login (desktop)",              "caminho": "/",                         "preparo": "nenhum",          "usuario": null,     "dispositivo": "desktop", "tag": "smoke" },
+  { "id": "LH-02", "nome": "Vitrine de produtos (desktop)", "caminho": "/inventory.html",           "preparo": "login",           "usuario": "padrao", "dispositivo": "desktop", "tag": "smoke" },
+  { "id": "LH-03", "nome": "Detalhe do produto",            "caminho": "/inventory-item.html?id=4", "preparo": "login",           "usuario": "padrao", "dispositivo": "desktop", "tag": "regression" },
+  { "id": "LH-04", "nome": "Carrinho com 2 itens",          "caminho": "/cart.html",                "preparo": "carrinho",        "usuario": "padrao", "dispositivo": "desktop", "tag": "regression" },
+  { "id": "LH-05", "nome": "Checkout: dados do cliente",    "caminho": "/checkout-step-one.html",   "preparo": "carrinho",        "usuario": "padrao", "dispositivo": "desktop", "tag": "regression" },
+  { "id": "LH-06", "nome": "Checkout: resumo do pedido",    "caminho": "/checkout-step-two.html",   "preparo": "dados-cliente",   "usuario": "padrao", "dispositivo": "desktop", "tag": "regression" },
+  { "id": "LH-07", "nome": "Pedido concluído",              "caminho": "/checkout-complete.html",   "preparo": "pedido-concluido","usuario": "padrao", "dispositivo": "desktop", "tag": "regression" },
+  { "id": "LH-08", "nome": "Login (celular)",               "caminho": "/",                         "preparo": "nenhum",          "usuario": null,     "dispositivo": "mobile",  "tag": "regression" },
+  { "id": "LH-09", "nome": "Vitrine de produtos (celular)", "caminho": "/inventory.html",           "preparo": "login",           "usuario": "padrao", "dispositivo": "mobile",  "tag": "regression" }
+]

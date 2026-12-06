@@ -1,0 +1,77 @@
+name: Auditoria Lighthouse
+
+# A cada push/PR: todas as auditorias. Manual (Run workflow): escolha a tag.
+# Cada tela é auditada uma única vez por execução: não é teste de carga no SauceDemo.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Quais testes rodar"
+        type: choice
+        options: [todos, smoke, regression]
+        default: todos
+
+jobs:
+  lighthouse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout do código
+        uses: actions/checkout@v7
+
+      - name: Instalar Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+
+      - name: Instalar Google Chrome
+        id: chrome
+        uses: browser-actions/setup-chrome@v2
+        with:
+          chrome-version: stable
+
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Rodar auditorias
+        env:
+          CHROME_PATH: ${{ steps.chrome.outputs.chrome-path }}
+          TAG: ${{ github.event.inputs.tag != 'todos' && github.event.inputs.tag || '' }}
+        run: node scripts/executar.js
+
+      - name: Publicar relatórios
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: relatorios-lighthouse
+          path: |
+            relatorios/
+            !relatorios/evidencias/
+
+      - name: Publicar evidências de falha
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: evidencias-falha
+          path: relatorios/evidencias/
+          if-no-files-found: ignore
+
+      - name: Notas no resumo da execução
+        if: always()
+        run: |
+          node -e '
+            const fs = require("fs"); const p = "relatorios/resultados";
+            if (!fs.existsSync(p)) process.exit(0);
+            let md = "| ID | Tela | Performance | Acessibilidade | Boas práticas | SEO |\n|---|---|---|---|---|---|\n";
+            for (const f of fs.readdirSync(p).sort()) {
+              const r = JSON.parse(fs.readFileSync(`${p}/${f}`)); const n = r.notas;
+              md += `| ${r.id} | ${r.nome} (${r.dispositivo}) | ${n.performance} | ${n.accessibility} | ${n["best-practices"]} | ${n.seo} |\n`;
+            }
+            fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, "## Notas Lighthouse\n\n" + md);
+          '

@@ -1,0 +1,4 @@
+node_modules/
+relatorios/
+.env
+*.log

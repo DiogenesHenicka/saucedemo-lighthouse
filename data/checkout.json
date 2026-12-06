@@ -1,0 +1,5 @@
+{
+  "produtos": ["sauce-labs-backpack", "sauce-labs-bike-light"],
+  "produtoDetalhe": 4,
+  "cliente": { "nome": "Maria", "sobrenome": "Silva", "cep": "01001-000" }
+}

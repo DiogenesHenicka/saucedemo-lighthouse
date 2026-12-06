@@ -1,0 +1,30 @@
+{
+  "_leia-me": "Notas mínimas (0 a 100) por categoria. 'geral' vale para todas as telas; 'porCenario' sobrescreve. Calibradas a partir da medição de referência, com folga para a variação entre máquinas (local x CI).",
+  "geral": {
+    "performance": 85,
+    "accessibility": 95,
+    "best-practices": 90,
+    "seo": 60
+  },
+  "porCenario": {
+    "LH-08": {
+      "_motivo": "Celular com 4G lento simulado: o LCP (maior elemento visível) chega perto de 3 s.",
+      "performance": 80
+    },
+    "LH-09": {
+      "_motivo": "Bug conhecido (ver README, achado 2): a vitrine no celular sofre um salto de layout (CLS ~0,73). Meta rebaixada para não mascarar regressões além do bug já registrado.",
+      "performance": 60,
+      "best-practices": 85
+    }
+  },
+  "fluxo": {
+    "_leia-me": "LH-11: limites do fluxo login -> vitrine -> adicionar ao carrinho.",
+    "inpMaxMs": 200,
+    "clsMax": 0.1
+  },
+  "usuarioLento": {
+    "_leia-me": "LH-10: o performance_glitch_user precisa ficar visivelmente pior que o standard_user.",
+    "tbtExtraMinMs": 1000,
+    "quedaMinimaPerformance": 20
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "name": "saucedemo-lighthouse",
+  "version": "1.0.0",
+  "description": "Auditorias de performance, acessibilidade, boas práticas e SEO do SauceDemo com Lighthouse + Puppeteer",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node scripts/executar.js",
+    "test:smoke": "node scripts/executar.js --tag smoke",
+    "test:regression": "node scripts/executar.js --tag regression",
+    "resumo": "node scripts/resumo.js",
+    "calibrar": "node scripts/calibrar-metas.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "chrome-launcher": "1.2.3",
+    "lighthouse": "13.7.0",
+    "puppeteer-core": "26.0.0"
+  }
+}
