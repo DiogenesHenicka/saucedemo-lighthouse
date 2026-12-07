@@ -69,7 +69,7 @@ Gerado com `node scripts/gravar-demo.js <saida.mp4> <caminho do ffmpeg>`.
 
 | Categoria | Geral | Exceções |
 |---|---|---|
-| Performance | 85 | LH-08: 80 (4G lento) · LH-09: 60 (bug conhecido, achado 2) |
+| Performance | 85 | LH-08: 80 (4G lento) · LH-09: 60 (salto de layout intermitente, achado 2) |
 | Acessibilidade | 95 | — |
 | Boas práticas | 90 | LH-09: 85 (imagens distorcidas, achado 2) |
 | SEO | 60 | — o site bloqueia a indexação de propósito (achado 1) |
@@ -141,14 +141,19 @@ Depois da execução, abra **`relatorios/index.html`**:
 Todas as páginas têm `<meta name="robots" content="noindex">`. Para um site de demonstração isso é **intencional**,
 então a meta de SEO foi fixada em 60. Numa loja real, seria um defeito grave: a loja não apareceria no Google.
 
-**2. A vitrine no celular "pula" e as fotos ficam achatadas (LH-09, performance 77).**
-- **Salto de layout (CLS) de 0,727**, quando o aceitável é até 0,1. Os textos dos produtos
-  (`inventory_item_description`) mudam de lugar depois que a página aparece. Para o cliente, é aquele
-  "fui tocar num botão e ele saiu do lugar".
-- **Fotos distorcidas**: as imagens dos produtos (proporção 2:3, em pé) são exibidas em proporção ~1,3:1, deitadas
-  (ex.: 342 × 260 px), ou seja, **achatadas**. No desktop a proporção está correta.
+**2. A vitrine no celular tem fotos achatadas e pode "pular" em conexões lentas (LH-09).**
+- **Fotos distorcidas (sempre, em qualquer ambiente):** no celular o CSS força largura 100% e altura 100% na
+  imagem, então as fotos 2:3 (em pé) aparecem em ~1,3:1 (ex.: 342 × 260 px). O Lighthouse reprova "proporção de
+  imagem" tanto local quanto no CI. No desktop a vitrine mostra a proporção certa.
+- **Salto de layout (CLS até ~0,73):** as imagens não têm altura reservada. Quando chegam depois do texto (internet
+  lenta, primeira visita), a descrição do produto desce ~240 px. Com rede lenta real o salto ocorre depois do texto
+  aparecer (CLS 0,44–0,73). Na auditoria padrão (cache já aquecido pelo login, lentidão só simulada) o salto
+  acontece antes da primeira pintura da tela e só às vezes: localmente a nota de performance ficou em 75–77, no CI
+  em 100. Por isso a meta do LH-09 é 60, que tolera as duas situações.
 
 ![Relatório do Lighthouse da vitrine no celular](docs/img/relatorio-lh09-celular.png)
+
+*Uma execução local em que o salto foi capturado (performance 77, CLS 0,727). No CI a mesma tela costuma tirar 100.*
 
 **3. Links diretos para as páginas internas respondem "404".**
 Abrir direto `https://www.saucedemo.com/inventory.html` (ou carrinho, checkout...) faz o servidor responder
@@ -185,5 +190,5 @@ está desligado, e o clique passa a funcionar em qualquer momento.
 | Vitrine, carrinho, checkout (5 telas) | 100 | 100 | 96 | 66 |
 | Detalhe do produto | 100 | 100 | 92 | 66 |
 | Login (celular) | 93 | 100 | 96 | 63 |
-| Vitrine (celular) | **77** | 100 | 92 | 66 |
+| Vitrine (celular) | **75–100** (varia; ver achado 2) | 100 | 92 | 66 |
 | Fluxo login → carrinho | INP **33 ms** · CLS **0,000** | 100 | — | — |

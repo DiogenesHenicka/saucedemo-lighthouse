@@ -12,7 +12,7 @@
       "performance": 80
     },
     "LH-09": {
-      "_motivo": "Bug conhecido (ver README, achado 2): a vitrine no celular sofre um salto de layout (CLS ~0,73). Meta rebaixada para não mascarar regressões além do bug já registrado.",
+      "_motivo": "Bug conhecido (README, achado 2): fotos distorcidas no celular (sempre) e salto de layout que, com cache aquecido e throttling simulado, aparece só às vezes (CLS 0 a ~0,73; perf 75-100). Meta 60 tolera a variação sem mascarar regressões maiores.",
       "performance": 60,
       "best-practices": 85
     }
